@@ -10,6 +10,7 @@ const debug = require('debug')('firemon:server');
 const http = require('http');
 const https = require('https');
 const fs = require('fs');
+const exec = require('child_process').exec;
 
 const appName = 'Fire Monitor';
 
