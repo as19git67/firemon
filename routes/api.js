@@ -7,6 +7,7 @@ const exec = require('child_process').exec;
 
 /* POST (add) transactions */
 router.post('/alarm', passport.authenticate('bearer', {session: false}), function (req, res, next) {
+  console.log("post alarm");
   let command = config.get('commandOnAlarm');
   if (command) {
     console.log("Alarm was triggered. Executing command: " + command);
