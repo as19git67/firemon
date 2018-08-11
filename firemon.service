@@ -1,0 +1,25 @@
+# copy to /etc/systemd/system
+# systemctl enable firemon
+# systemctl start firemon
+[Unit]
+Description=Alarmierungsmonitor
+Wants=network.target
+After=graphical.target
+
+[Service]
+ExecStart=/usr/bin/node /home/monitor/firemon/server.js
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+WorkingDirectory=/home/monitor/firemon
+Restart=on-failure
+#Restart=always
+#StandardOutput=/var/log/firemon.log
+#StandardError=/var/log/firemon.log
+SyslogIdentifier=firemon
+User=monitor
+Group=alarm
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
+
