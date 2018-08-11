@@ -13,45 +13,63 @@ const fs = require('fs');
 
 const appName = 'Fire Monitor';
 
-let server;
-let port;
-
-port = config.get('httpsPort');
-
-if (port) {
-  app.set('port', port);
-  try {
-    const secureOptions = {
-      key: fs.readFileSync('key.pem'),
-      cert: fs.readFileSync('cert.pem')
-    };
-    // Create HTTPS server
-    server = https.createServer(secureOptions, app);
-
-    // Listen on provided port, on all network interfaces.
-    server.listen(port, function () {
-      console.log(appName + ' https server listening on port ' + port);
-    });
-    server.on('error', onError);
-    server.on('listening', onListening);
-  } catch (e) {
-    console.log("EXCEPTION while creating the https server:", e);
-  }
+let command = config.get('commandOnInit');
+if (command) {
+  console.log("Executing init command: " + command);
+  var script = exec(command, (error, stdout, stderr) => {
+    console.log(`${stdout}`);
+    console.log(`${stderr}`);
+    if (error !== null) {
+      console.log(`exec error: ${error}`);
+    } else {
+      startHttpServer();
+    }
+  });
 } else {
-  // no https -> try http
-  port = process.env.PORT || config.get('httpPort');
-  //const httpPort = normalizePort(process.env.PORT || '3000');
+  console.log("no init command configured");
+  startHttpServer();
+}
+
+function startHttpServer() {
+  let server;
+  let port;
+
+  port = config.get('httpsPort');
   if (port) {
     app.set('port', port);
-    // Create HTTP server
-    server = http.createServer(app);
+    try {
+      const secureOptions = {
+        key: fs.readFileSync('key.pem'),
+        cert: fs.readFileSync('cert.pem')
+      };
+      // Create HTTPS server
+      server = https.createServer(secureOptions, app);
 
-    // Listen on provided port, on all network interfaces.
-    server.listen(port, function () {
-      console.log(appName + ' http server listening on port ' + port);
-    });
-    server.on('error', onError);
-    server.on('listening', onListening);
+      // Listen on provided port, on all network interfaces.
+      server.listen(port, function () {
+        console.log(appName + ' https server listening on port ' + port);
+      });
+      server.on('error', onError);
+      server.on('listening', onListening);
+    } catch (e) {
+      console.log("EXCEPTION while creating the https server:", e);
+    }
+  } else {
+    // no https -> try http
+    port = process.env.PORT || config.get('httpPort');
+    //const httpPort = normalizePort(process.env.PORT || '3000');
+    if (port) {
+      app.set('port', port);
+      // Create HTTP server
+      server = http.createServer(app);
+
+      // Listen on provided port, on all network interfaces.
+      server.listen(port, function () {
+        console.log(appName + ' http server listening on port ' + port);
+      });
+      server.on('error', onError);
+      server.on('listening', onListening);
+    }
   }
 }
 

@@ -6,6 +6,7 @@ nconf.defaults({
   "httpPort": 3000,
   "httpsPort": 3001,
   "bearerToken": 'xxx',
+  "commandOnInit": "initScreensaver.sh",
   "commandOnAlarm": "stopScreensaver.sh"
 });
 
