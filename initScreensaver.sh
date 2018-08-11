@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-DISPLAY=:0.0
+export DISPLAY=:0.0
 
 # disable dpms
 xset -dpms
