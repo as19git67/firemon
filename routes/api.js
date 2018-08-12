@@ -15,8 +15,10 @@ router.post('/alarm', passport.authenticate('bearer', {session: false}), functio
       console.log(`${stdout}`);
       console.log(`${stderr}`);
       if (error !== null) {
-        console.log(`exec error: ${error}`);
-        res.json({ok: false, error: error.message});
+        let message = `exec error: ${error}`;
+        console.log(message);
+        //res.json({ok: false, error: error.message});
+        res.status(500).send(message);
       } else {
         res.json({ok: true});
       }

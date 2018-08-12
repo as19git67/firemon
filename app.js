@@ -41,8 +41,8 @@ app.use(function (err, req, res, next) {
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // render the error page
-  res.json({status: err.status || 500, message: err.message});
+  //res.json({status: err.status || 500, message: err.message});
+  res.status(err.status || 500).send(err.message);
 });
 
 passportStrategies.init(passport);
