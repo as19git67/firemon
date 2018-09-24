@@ -3,8 +3,8 @@
 # systemctl start firemon
 [Unit]
 Description=Alarmierungsmonitor
-Wants=network.target
-After=graphical.target
+Requires=lightdm.service
+After=lightdm.service
 
 [Service]
 ExecStart=/usr/bin/node /home/monitor/firemon/server.js
