@@ -7,7 +7,8 @@ nconf.defaults({
   "httpsPort": 3001,
   "bearerToken": 'xxx',
   "commandOnInit": "initScreensaver.sh",
-  "commandOnAlarm": "stopScreensaver.sh"
+  "commandOnAlarm": "stopScreensaver.sh",
+  "screenTimeoutInMinutes": 180
 });
 
 module.exports = nconf;
