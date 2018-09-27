@@ -2,7 +2,7 @@
 # systemctl enable firemon
 # systemctl start firemon
 [Unit]
-Description=Alarmierungsmonitor
+Description=Wake monitor from standby
 Requires=lightdm.service
 After=lightdm.service
 
