@@ -3,14 +3,15 @@
 # systemctl start firemon
 [Unit]
 Description=Wake monitor from standby
-Requires=lightdm.service
-After=lightdm.service
+#After=autologin@.service
+Requires=x_server_started.service
+After=x_server_started.service
 
 [Service]
-ExecStart=/usr/bin/node /home/monitor/firemon/server.js
+ExecStart=/usr/bin/node /home/alarm/firemon/server.js
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 AmbientCapabilities=CAP_NET_BIND_SERVICE
-WorkingDirectory=/home/monitor/firemon
+WorkingDirectory=/home/alarm/firemon
 Restart=on-failure
 #Restart=always
 #StandardOutput=/var/log/firemon.log
@@ -21,5 +22,5 @@ Group=alarm
 Environment=NODE_ENV=production
 
 [Install]
-WantedBy=graphical.target
+WantedBy=multi-user.target
 

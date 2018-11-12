@@ -1,0 +1,14 @@
+# copy to /etc/systemd/system
+# sudo systemctl enable confirm_x_started 
+
+[Unit]
+Description=Monitor X server start
+
+[Service]
+Type=oneshot
+ExecStart=/home/alarm/firemon/confirm_x_started.sh
+
+[Install]
+WantedBy=example.target
+
+

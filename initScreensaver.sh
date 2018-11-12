@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-
+sleep 60
 export DISPLAY=:0.0
 
 # disable dpms
