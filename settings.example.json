@@ -1,0 +1,8 @@
+{
+  "httpPort": 5001,
+  "httpsPort": 5051,
+  "bearerToken": "insert_a_secret_token_here",
+  "commandOnInit" : "/home/alarm/firemon/initScreensaver.sh",
+  "commandOnAlarm" : "/home/alarm/firemon/stopScreensaver.sh",
+  "screenTimeoutInMinutes": 180
+}
