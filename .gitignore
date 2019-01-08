@@ -3,3 +3,4 @@ settings.json
 cert.pem
 key.pem
 node_modules/
+.idea/
