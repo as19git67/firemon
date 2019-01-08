@@ -7,7 +7,6 @@ const exec = require('child_process').exec;
 
 let timer;
 
-/* POST (add) transactions */
 router.post('/alarm', passport.authenticate('bearer', {session: false}), function (req, res, next) {
   console.log("post alarm");
   let command = config.get('commandOnAlarm');
@@ -29,6 +28,12 @@ router.post('/alarm', passport.authenticate('bearer', {session: false}), functio
       clearTimeout(timer);
       timer = undefined;
     }
+    let oldIntervalTimer = req.app.get('intervalTimer');
+    if (oldIntervalTimer) {
+      console.log("clearing old interval timer");
+      clearInterval(oldIntervalTimer);
+    }
+
     let t = parseInt(config.get("screenTimeoutInMinutes"));
     if (t) {
       let command = config.get('commandOnInit');
@@ -44,6 +49,7 @@ router.post('/alarm', passport.authenticate('bearer', {session: false}), functio
               let message = `exec error: ${error}`;
               console.log(message);
             }
+            req.app.startInterval(60);  // now use interval timer again
           });
         }, t);
       } else {

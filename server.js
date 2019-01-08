@@ -23,6 +23,8 @@ if (command) {
     if (error !== null) {
       console.log(`exec error: ${error}`);
     } else {
+      // start the interval timer to trigger the init command periodically
+      app.startInterval(60);
       startHttpServer();
     }
   });
