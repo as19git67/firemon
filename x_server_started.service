@@ -9,6 +9,6 @@ Type=oneshot
 ExecStart=/home/alarm/firemon/confirm_x_started.sh
 
 [Install]
-WantedBy=example.target
+WantedBy=multi-user.target
 
 
